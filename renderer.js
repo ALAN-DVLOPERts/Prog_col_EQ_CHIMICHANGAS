@@ -1,5 +1,3 @@
-JOSE renderer: 
-
 const $ = (id) => document.getElementById(id);
 const botones = () => document.querySelectorAll('button');
 
