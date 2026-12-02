@@ -11,7 +11,7 @@ VALIDACIONES:
 function leerId(campo, nombre) {
   const id = Number($(campo).value);
   if ($(campo).value === '' || !Number.isInteger(id) || id < 1) {
-    throw new Error(ID de ${nombre} invalido: escribe un numero entero mayor que 0);
+    throw new Error('ID de ${nombre} invalido: escribe un numero entero mayor que 0');
   }
   return id;
 }
