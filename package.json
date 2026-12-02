@@ -1,0 +1,15 @@
+{
+  "name": "isoft_electron_api",
+  "version": "1.0.0",
+  "description": "Cliente de escritorio en Electron que consume la API REST de JSONPlaceholder",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^33.2.1"
+  }
+}
