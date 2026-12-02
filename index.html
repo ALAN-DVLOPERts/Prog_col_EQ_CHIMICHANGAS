@@ -1,9 +1,73 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-  </head>
-  <body></body>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>ISOFT · Cliente REST</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="renderer.js" defer></script>
+  <script src="validaciones.js" defer></script>
+  <script src="usuarios.js" defer></script>
+  <script src="eventos.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Plataforma digital · Cliente de escritorio</h1>
+    <p class="aviso">JSONPlaceholder simula POST, PUT y DELETE: los cambios no se guardan de verdad.</p>
+  </header>
+
+  <main>
+    <section id="secUsuarios">
+      <h2>Usuarios</h2>
+      <div class="fila">
+        <button id="btnUsuarios">Consultar usuarios</button>
+        <label for="idUsuario">ID de usuario</label>
+        <input id="idUsuario" type="number" min="1" value="1">
+        <button id="btnDetalle">Consultar usuario</button>
+        <button id="btnPublicaciones">Ver sus publicaciones</button>
+      </div>
+      <p class="ayuda">Haz clic en una tarjeta para ver las publicaciones de ese usuario.</p>
+      <div id="listaUsuarios" class="tarjetas"></div>
+    </section>
+
+    <section id="secPublicaciones">
+      <h2>Publicaciones <span id="tituloPublicaciones"></span></h2>
+      <div id="listaPublicaciones" class="lista"></div>
+    </section>
+
+    <section id="secFormulario">
+      <h2>Operaciones sobre publicaciones</h2>
+      <label for="idPost">ID para editar, eliminar o ver comentarios</label>
+      <input id="idPost" type="number" min="1" value="1">
+      <label for="titulo">Titulo</label>
+      <input id="titulo" value="Pruebas de software ISOFT">
+      <label for="contenido">Contenido</label>
+      <textarea id="contenido">Validacion de servicios REST con Electron</textarea>
+      <div class="fila">
+        <button id="btnCrear">Crear (POST)</button>
+        <button id="btnActualizar">Actualizar (PUT)</button>
+        <button id="btnEliminar" class="peligro">Eliminar (DELETE)</button>
+        <button id="btnComentarios">Ver comentarios</button>
+      </div>
+    </section>
+
+    <section id="secResultado">
+      <h2>Resultado del servicio</h2>
+      <div id="estado" class="estado" role="status" aria-live="polite">
+        <span id="spinner" class="spinner" hidden></span>
+        <span id="estadoTexto">Sin consultas todavia.</span>
+      </div>
+      <pre id="resultado">Los resultados se mostraran aqui.</pre>
+    </section>
+  </main>
+
+  <dialog id="confirmar">
+    <p id="confirmarTexto"></p>
+    <div class="fila">
+      <button id="confirmarSi" class="peligro">Si, eliminar</button>
+      <button id="confirmarNo">Cancelar</button>
+    </div>
+  </dialog>
+</body>
 </html>
