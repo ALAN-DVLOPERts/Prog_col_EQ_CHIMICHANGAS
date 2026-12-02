@@ -1,14 +1,3 @@
-// Atajo para obtener elementos del HTML por su ID
-const $ = (id) => document.getElementById(id);
-
-function mostrarEstado(tipo, mensaje) {
-  const estado = $('estado');
-  if (estado) {
-    estado.className = tipo;
-    estado.textContent = mensaje;
-  }
-}
-
 function leerId(campo, nombre) {
   const id = Number($(campo).value);
   if ($(campo).value === '' || !Number.isInteger(id) || id < 1) {
